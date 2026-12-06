@@ -1,1 +1,2028 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS HOSTING GTPS — Jasa Pembuatan & Hosting GTPS</title>
+  <style>
+    :root {
+      --bg-main: #090a0e;
+      --bg-card: #12141c;
+      --bg-card-2: #171a24;
+      --bg-input: #0d0f15;
+      --border: #252938;
+      --text-main: #f5f7fa;
+      --text-muted: #9aa2b6;
+      --accent-red: #e11d2e;
+      --accent-red-hover: #be1222;
+      --accent-green: #16a34a;
+      --accent-green-hover: #15803d;
+      --accent-amber: #f59e0b;
+      --accent-discord: #5865f2;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(225, 29, 46, 0.18), transparent 48%),
+        var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Overlay visibility rules so hidden layers never block clicks */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 6, 10, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+      pointer-events: none;
+    }
+
+    .overlay-backdrop.active {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    /* Auth Gate */
+    #auth-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      z-index: 10;
+    }
+
+    #auth-gate.hidden-gate {
+      display: none;
+    }
+
+    #main-app {
+      display: none;
+      min-height: 100vh;
+      position: relative;
+      z-index: 5;
+    }
+
+    #main-app.active-app {
+      display: block;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .brand-logo-wrap {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .brand-pixel-bar {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .pixel-tile {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: #e5e7eb;
+      border: 2px solid #9ca3af;
+    }
+
+    .pixel-tile.dark {
+      background: #374151;
+      border-color: #1f2937;
+    }
+
+    .brand-title {
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      line-height: 1.05;
+      color: #ffffff;
+      text-shadow: 0 3px 0 #11131a, 0 0 22px rgba(255, 255, 255, 0.16);
+      display: inline-block;
+    }
+
+    .brand-sub-badge {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--accent-red);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .tabs-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-input);
+      padding: 5px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #d1d5db;
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-red);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-red {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .btn-red:hover {
+      background: var(--accent-red-hover);
+    }
+
+    .btn-green {
+      background: var(--accent-green);
+      color: #ffffff;
+    }
+
+    .btn-green:hover {
+      background: var(--accent-green-hover);
+    }
+
+    .btn-amber {
+      background: var(--accent-amber);
+      color: #111827;
+    }
+
+    .btn-discord {
+      background: var(--accent-discord);
+      color: #ffffff;
+    }
+
+    .btn-discord:hover {
+      background: #4752c4;
+    }
+
+    .btn-ghost {
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: #4b5563;
+    }
+
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    .alert-error {
+      background: rgba(225, 29, 46, 0.16);
+      border: 1px solid rgba(225, 29, 46, 0.5);
+      color: #fecaca;
+    }
+
+    .alert-success {
+      background: rgba(22, 163, 74, 0.16);
+      border: 1px solid rgba(22, 163, 74, 0.5);
+      color: #bbf7d0;
+    }
+
+    .alert-warn {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 13, 19, 0.94);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 0;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-pill-red {
+      background: var(--accent-red);
+      color: #fff;
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 1px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .status-chip.pending {
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .status-chip.confirmed {
+      border-color: rgba(22, 163, 74, 0.5);
+      color: #86efac;
+      background: rgba(22, 163, 74, 0.12);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 24px;
+      text-align: center;
+    }
+
+    .hero-banner-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 18px;
+    }
+
+    .hero h1 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      margin-top: 10px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 18px;
+      font-size: 0.96rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 22px 0;
+    }
+
+    .section-head {
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 3px;
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 16px;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.vip {
+      border-color: rgba(225, 29, 46, 0.65);
+      background: linear-gradient(180deg, rgba(225, 29, 46, 0.08), var(--bg-card) 38%);
+    }
+
+    .badge-tier {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .price-card.vip .badge-tier {
+      background: rgba(225, 29, 46, 0.18);
+      border-color: rgba(225, 29, 46, 0.5);
+      color: #fca5a5;
+    }
+
+    .price-amount {
+      font-size: 1.65rem;
+      font-weight: 900;
+      margin: 6px 0 4px;
+    }
+
+    .price-amount span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .price-quote {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-left: 3px solid var(--accent-red);
+      padding-left: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+
+    .feature-list li {
+      font-size: 0.88rem;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: #e5e7eb;
+    }
+
+    /* Add-ons Grid */
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .addon-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .addon-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .addon-price {
+      font-weight: 900;
+      color: #fca5a5;
+      font-size: 1.05rem;
+      margin-top: 3px;
+    }
+
+    /* QRIS Info Card */
+    .qris-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      align-items: center;
+    }
+
+    .qris-img-box {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .qris-img-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      cursor: pointer;
+    }
+
+    .qris-caption {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 8px;
+      color: #374151;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 30px;
+      border-top: 1px solid var(--border);
+      background: #07080c;
+      padding: 22px 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Modal Card */
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-card.wide {
+      max-width: 860px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .close-x {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Emergency / Coming Soon Overlay */
+    .emergency-card {
+      width: 100%;
+      max-width: 540px;
+      background: #140508;
+      border: 3px solid #ef4444;
+      border-radius: 18px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 0 45px rgba(239, 68, 68, 0.55);
+      animation: alertPulse 1.1s infinite alternate;
+    }
+
+    @keyframes alertPulse {
+      from {
+        box-shadow: 0 0 22px rgba(239, 68, 68, 0.45);
+        border-color: #ef4444;
+      }
+      to {
+        box-shadow: 0 0 55px rgba(239, 68, 68, 0.9);
+        border-color: #fca5a5;
+      }
+    }
+
+    .hazard-stripe {
+      height: 12px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #ef4444,
+        #ef4444 10px,
+        #111827 10px,
+        #111827 20px
+      );
+      margin-bottom: 14px;
+    }
+
+    .coming-soon-text {
+      font-size: 2.35rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(239, 68, 68, 0.95), 0 4px 0 #7f1d1d;
+      margin: 8px 0;
+      animation: blinkSoon 0.85s infinite alternate;
+    }
+
+    @keyframes blinkSoon {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0.78; transform: scale(1.03); }
+    }
+
+    /* MY PANEL */
+    .panel-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .panel-tab-btn {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .panel-tab-btn.active {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .panel-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preset-chip {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #e5e7eb;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--accent-red);
+    }
+
+    .lua-list-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .order-item-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. BUYER LOGIN / REGISTER GATE ==================== -->
+  <section id="auth-gate">
+    <div class="auth-box">
+      <div class="brand-logo-wrap">
+        <div class="brand-pixel-bar" aria-hidden="true">
+          <div class="pixel-tile"></div>
+          <div class="pixel-tile"></div>
+          <div class="pixel-tile dark"></div>
+          <div class="pixel-tile"></div>
+          <div class="pixel-tile"></div>
+        </div>
+        <div class="brand-title">NEXUS</div><br />
+        <div class="brand-sub-badge">HOSTING GTPS</div>
+      </div>
+
+      <p style="text-align:center; color:var(--text-muted); font-size:0.86rem; margin-bottom:14px;">
+        Silakan <strong>Login</strong> atau <strong>Daftar Akun Buyer</strong> terlebih dahulu untuk masuk ke katalog &amp; layanan GTPS.
+      </p>
+
+      <div id="auth-alert" class="alert-box"></div>
+
+      <div class="tabs-row">
+        <button type="button" id="tab-login-btn" class="tab-btn active" onclick="switchAuthTab('login')">
+          Login Buyer
+        </button>
+        <button type="button" id="tab-register-btn" class="tab-btn" onclick="switchAuthTab('register')">
+          Daftar Baru
+        </button>
+      </div>
+
+      <!-- Form Login -->
+      <div id="form-login-wrap">
+        <div class="form-group">
+          <label class="form-label" for="login-username">Username / Email</label>
+          <input
+            type="text"
+            id="login-username"
+            class="form-control"
+            placeholder="Masukkan username buyer..."
+            onkeydown="if(event.key==='Enter'){handleLogin();}"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input
+            type="password"
+            id="login-password"
+            class="form-control"
+            placeholder="Masukkan password..."
+            onkeydown="if(event.key==='Enter'){handleLogin();}"
+          />
+        </div>
+        <button type="button" id="btn-do-login" class="btn btn-red btn-block" onclick="handleLogin()">
+          Masuk ke NEXUS HOSTING
+        </button>
+      </div>
+
+      <!-- Form Register -->
+      <div id="form-register-wrap" style="display:none;">
+        <div class="form-group">
+          <label class="form-label" for="reg-username">Username Baru</label>
+          <input
+            type="text"
+            id="reg-username"
+            class="form-control"
+            placeholder="Contoh: GrowPlayer99"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-discord">Username Discord</label>
+          <input
+            type="text"
+            id="reg-discord"
+            class="form-control"
+            placeholder="Contoh: growplayer99"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Buat Password</label>
+          <input
+            type="password"
+            id="reg-password"
+            class="form-control"
+            placeholder="Minimal 4 karakter..."
+            onkeydown="if(event.key==='Enter'){handleRegister();}"
+          />
+        </div>
+        <button type="button" id="btn-do-register" class="btn btn-green btn-block" onclick="handleRegister()">
+          Daftar &amp; Masuk Sekarang
+        </button>
+      </div>
+
+      <div style="margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button type="button" class="btn btn-ghost" onclick="loginDemoBuyer()">
+          Demo Buyer
+        </button>
+        <button type="button" class="btn btn-ghost" onclick="openOwnerLoginModal()">
+          Owner Login
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. MAIN WEBSITE AFTER LOGIN ==================== -->
+  <div id="main-app">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#top" class="nav-brand">
+          <span>NEXUS</span>
+          <span class="nav-pill-red">HOSTING GTPS</span>
+        </a>
+
+        <div class="nav-actions">
+          <a
+            href="https://discord.gg/qRNwUHStar"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-discord"
+            style="padding:7px 12px; font-size:0.82rem;"
+          >
+            Join Discord
+          </a>
+
+          <span id="buyer-order-status" class="status-chip pending" style="display:none;">
+            Status: Belum Dikonfirmasi
+          </span>
+
+          <button
+            type="button"
+            id="btn-my-panel"
+            class="btn btn-green"
+            style="display:none; padding:7px 13px; font-size:0.82rem;"
+            onclick="openMyPanel()"
+          >
+            MY PANEL
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-ghost"
+            style="padding:7px 11px; font-size:0.82rem;"
+            onclick="openOwnerLoginModal()"
+          >
+            Owner
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-ghost"
+            style="padding:7px 11px; font-size:0.82rem;"
+            onclick="logoutBuyer()"
+          >
+            Logout (<span id="nav-user-label">Buyer</span>)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-banner-card">
+            <div class="brand-logo-wrap" style="margin-bottom:8px;">
+              <div class="brand-pixel-bar" aria-hidden="true">
+                <div class="pixel-tile"></div>
+                <div class="pixel-tile"></div>
+                <div class="pixel-tile dark"></div>
+                <div class="pixel-tile"></div>
+                <div class="pixel-tile"></div>
+              </div>
+              <div class="brand-title">NEXUS</div><br />
+              <div class="brand-sub-badge">HOSTING GTPS</div>
+            </div>
+
+            <h1>OPEN JASA PEMBUATAN &amp; HOSTING GTPS</h1>
+            <p>
+              Terima beres tanpa ribet! Tinggal main, kelola server, dan promosi. Pembayaran khusus <strong>QRIS Only</strong> dengan verifikasi bukti transfer &amp; konfirmasi Owner.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#pricelist" class="btn btn-red">Lihat Price List</a>
+              <a
+                href="https://discord.gg/qRNwUHStar"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-discord"
+              >
+                Join Discord
+              </a>
+              <button
+                type="button"
+                id="hero-my-panel-btn"
+                class="btn btn-green"
+                style="display:none;"
+                onclick="openMyPanel()"
+              >
+                MY PANEL
+              </button>
+            </div>
+
+            <div id="buyer-pending-banner" class="alert-box alert-warn" style="margin-top:14px; text-align:left;">
+              <strong>Pesanan Menunggu Konfirmasi Owner:</strong> Status order Anda saat ini <strong>Belum Dikonfirmasi</strong>. Pastikan Anda sudah bergabung ke Discord resmi dan menunggu konfirmasi Owner agar tombol <strong>MY PANEL</strong> aktif.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Price List Section -->
+      <section id="pricelist" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Price List Server GTPS</h2>
+            <p>Pilih paket hosting sesuai kebutuhan komunitas Growtopia Private Server Anda.</p>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- Paket Basic -->
+            <div class="price-card">
+              <div>
+                <span class="badge-tier">🥉 PAKET BASIC</span>
+                <div class="price-amount">Rp150.000 <span>/ Bulan</span></div>
+                <div class="price-quote">Cocok untuk server pemula &amp; komunitas baru</div>
+                <ul class="feature-list">
+                  <li>✅ <strong>Kapasitas:</strong> Up to 500+ Player Slots</li>
+                  <li>✅ <strong>Server:</strong> Online 24/7 (Ping Hijau / Singapore)</li>
+                  <li>✅ <strong>Keamanan:</strong> Anti-DDoS Protection Standard</li>
+                  <li>✅ <strong>Gratis:</strong> Setup Server dari Nol (Terima Beres)</li>
+                  <li>✅ <strong>Gratis:</strong> Basic Source C++ (Stabil &amp; Siap Pakai)</li>
+                  <li>✅ <strong>Gratis:</strong> Subdomain / Custom IP</li>
+                  <li>✅ <strong>Akses:</strong> Full Control Panel / Admin</li>
+                  <li>✅ <strong>Garansi:</strong> Full Support &amp; Bantuan Kendala</li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                class="btn btn-red btn-block"
+                onclick="triggerOrderAlert('PAKET BASIC', 150000)"
+              >
+                Order Paket Basic — Rp150.000
+              </button>
+            </div>
+
+            <!-- Paket VIP -->
+            <div class="price-card vip">
+              <div>
+                <span class="badge-tier">🥇 PAKET VIP</span>
+                <div class="price-amount">Rp350.000 <span>/ Bulan</span></div>
+                <div class="price-quote">Cocok untuk server serius, ramai player, &amp; anti-lag</div>
+                <ul class="feature-list">
+                  <li>✅ <strong>Kapasitas:</strong> Up to 1.000+ Player Slots</li>
+                  <li>✅ <strong>Performa:</strong> High Spec Server (Anti-Lag &amp; Stabil 24/7)</li>
+                  <li>✅ <strong>Keamanan:</strong> Anti-DDoS Protection High / Advanced</li>
+                  <li>✅ <strong>Gratis:</strong> Custom Website Server + Store</li>
+                  <li>✅ <strong>Gratis:</strong> 2 Custom Item / Role Eksklusif</li>
+                  <li>✅ <strong>Gratis:</strong> Setup Discord Server + Bot Webhook</li>
+                  <li>✅ <strong>Gratis:</strong> Source C++ Fitur Lengkap</li>
+                  <li>✅ <strong>Garansi:</strong> Prioritas Bantuan &amp; Full Support 24 Jam</li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                class="btn btn-red btn-block"
+                onclick="triggerOrderAlert('PAKET VIP', 350000)"
+              >
+                Order Paket VIP — Rp350.000
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add-ons Section -->
+      <section id="addons" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>🛠️ Add-Ons &amp; Layanan Tambahan</h2>
+            <p>Tambahkan fitur atau layanan ekstra untuk server GTPS Anda.</p>
+          </div>
+
+          <div class="addons-grid">
+            <div class="addon-card">
+              <div>
+                <div class="addon-name">🔹 Add Custom Lock</div>
+                <div class="addon-price">Rp10.000</div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-block" onclick="triggerOrderAlert('Add Custom Lock', 10000)">
+                Order Add-On
+              </button>
+            </div>
+
+            <div class="addon-card">
+              <div>
+                <div class="addon-name">🔹 Add Custom Item (Public)</div>
+                <div class="addon-price">Rp25.000</div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-block" onclick="triggerOrderAlert('Add Custom Item (Public)', 25000)">
+                Order Add-On
+              </button>
+            </div>
+
+            <div class="addon-card">
+              <div>
+                <div class="addon-name">🔹 Transfer Ownership Server</div>
+                <div class="addon-price">Rp40.000</div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-block" onclick="triggerOrderAlert('Transfer Ownership Server', 40000)">
+                Order Add-On
+              </button>
+            </div>
+
+            <div class="addon-card">
+              <div>
+                <div class="addon-name">🔹 Add Custom Item (Custom)</div>
+                <div class="addon-price">Rp50.000</div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-block" onclick="triggerOrderAlert('Add Custom Item (Custom)', 50000)">
+                Order Add-On
+              </button>
+            </div>
+
+            <div class="addon-card">
+              <div>
+                <div class="addon-name">🔹 Rename Server</div>
+                <div class="addon-price">Rp60.000</div>
+              </div>
+              <a
+                href="https://discord.gg/qRNwUHStar"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-discord btn-block"
+              >
+                Rename (Rp60.000) — Ticket
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Info & Pembayaran QRIS Only -->
+      <section id="payment-info" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>📌 Info &amp; Pembayaran (QRIS Only)</h2>
+            <p>Pembayaran hanya melayani <strong>QRIS Only</strong>. Scan kode QRIS resmi di bawah ini.</p>
+          </div>
+
+          <div class="qris-panel">
+            <div class="qris-img-box">
+              <img
+                src="Qris.jpg"
+                alt="QRIS NEXUS HOSTING GTPS"
+                onclick="openQrisZoom()"
+                onerror="this.style.display='none'; document.getElementById('qris-fallback-note').style.display='block';"
+              />
+              <div id="qris-fallback-note" style="display:none; padding:18px 8px; font-size:0.82rem; color:#991b1b; font-weight:700;">
+                Pastikan file <code>Qris.jpg</code> sudah diupload ke repository GitHub.
+              </div>
+              <div class="qris-caption">QRIS ONLY — Klik gambar untuk memperbesar</div>
+            </div>
+
+            <div>
+              <ul class="feature-list" style="margin-bottom:14px;">
+                <li>⚡ <strong>Proses Cepat:</strong> Terima beres, siap langsung dipakai.</li>
+                <li>💳 <strong>Payment:</strong> <strong>QRIS Only</strong> (Scan semua e-wallet &amp; m-banking).</li>
+                <li>📩 <strong>Support &amp; Ticket:</strong> Mau order atau tanya-tanya dulu? Join Discord untuk Open Ticket / DM.</li>
+              </ul>
+
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <a
+                  href="https://discord.gg/qRNwUHStar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-discord"
+                >
+                  Join Discord
+                </a>
+                <button type="button" class="btn btn-ghost" onclick="openQrisZoom()">
+                  Perbesar QRIS
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>
+          <strong>NEXUS HOSTING GTPS</strong> — All Rights Reserved.
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <a href="https://discord.gg/qRNwUHStar" target="_blank" rel="noopener noreferrer">
+            Join Discord
+          </a>
+          <span>•</span>
+          <button
+            type="button"
+            style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-weight:700;"
+            onclick="openOwnerLoginModal()"
+          >
+            Owner Login
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== 3. EMERGENCY WARNING: COMING SOON!! ==================== -->
+  <div id="coming-soon-overlay" class="overlay-backdrop" role="dialog" aria-modal="true">
+    <div class="emergency-card">
+      <div class="hazard-stripe"></div>
+      <div style="font-size:0.82rem; font-weight:800; letter-spacing:2px; color:#fca5a5;">
+        ⚠️ PERINGATAN DARURAT SISTEM ORDER ⚠️
+      </div>
+      <div class="coming-soon-text">COMING SOON!!</div>
+      <p id="coming-soon-detail" style="color:#fecaca; font-size:0.92rem; margin:10px 0 18px;">
+        Layanan pemesanan otomatis sedang dalam tahap persiapan.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+        <a
+          href="https://discord.gg/qRNwUHStar"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-discord"
+        >
+          Join Discord
+        </a>
+        <button type="button" class="btn btn-red" onclick="closeComingSoon()">
+          Tutup Peringatan
+        </button>
+      </div>
+      <div class="hazard-stripe" style="margin-top:18px; margin-bottom:0;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. QRIS ZOOM MODAL ==================== -->
+  <div id="qris-zoom-modal" class="overlay-backdrop" onclick="if(event.target===this)closeQrisZoom()">
+    <div class="modal-card" style="max-width:420px; text-align:center;">
+      <div class="modal-header">
+        <div class="modal-title">QRIS Payment (QRIS Only)</div>
+        <button type="button" class="close-x" onclick="closeQrisZoom()">×</button>
+      </div>
+      <div style="background:#ffffff; padding:12px; border-radius:12px;">
+        <img src="Qris.jpg" alt="QRIS Zoom" style="width:100%; height:auto; display:block; border-radius:8px;" />
+      </div>
+      <p style="color:var(--text-muted); font-size:0.84rem; margin-top:12px;">
+        Scan menggunakan aplikasi pembayaran pendukung QRIS.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== 5. OWNER LOGIN & DASHBOARD MODAL ==================== -->
+  <div id="owner-modal" class="overlay-backdrop" onclick="if(event.target===this)closeOwnerModal()">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <div class="modal-title">Owner Panel — NEXUS HOSTING GTPS</div>
+        <button type="button" class="close-x" onclick="closeOwnerModal()">×</button>
+      </div>
+
+      <div id="owner-alert" class="alert-box"></div>
+
+      <!-- Owner Login Box -->
+      <div id="owner-login-section">
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:12px;">
+          Masukkan password Owner untuk membuka panel konfirmasi order dan mengaktifkan tombol <strong>MY PANEL</strong> buyer.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="owner-pw-input">Password Owner</label>
+          <input
+            type="password"
+            id="owner-pw-input"
+            class="form-control"
+            placeholder="Masukkan password owner..."
+            onkeydown="if(event.key==='Enter'){verifyOwnerPassword();}"
+          />
+        </div>
+        <button type="button" class="btn btn-red btn-block" onclick="verifyOwnerPassword()">
+          Masuk Owner Panel
+        </button>
+      </div>
+
+      <!-- Owner Dashboard Box -->
+      <div id="owner-dashboard-section" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div class="alert-box alert-success show" style="margin:0;">
+            <strong>Mode Owner Aktif:</strong> Anda dapat mengonfirmasi status order buyer secara langsung.
+          </div>
+          <button type="button" class="btn btn-ghost" style="padding:6px 11px; font-size:0.8rem;" onclick="lockOwnerSession()">
+            Kunci Owner
+          </button>
+        </div>
+
+        <div id="owner-orders-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. MY PANEL MODAL ==================== -->
+  <div id="my-panel-modal" class="overlay-backdrop" onclick="if(event.target===this)closeMyPanel()">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <div class="modal-title">🖥️ MY PANEL — Kelola Server GTPS</div>
+        <button type="button" class="close-x" onclick="closeMyPanel()">×</button>
+      </div>
+
+      <div id="panel-alert" class="alert-box"></div>
+
+      <div class="panel-nav">
+        <button type="button" id="ptab-settings" class="panel-tab-btn active" onclick="switchPanelTab('settings')">
+          ⚙️ Server Settings
+        </button>
+        <button type="button" id="ptab-console" class="panel-tab-btn" onclick="switchPanelTab('console')">
+          ⚡ Console &amp; Status
+        </button>
+      </div>
+
+      <!-- Tab Server Settings -->
+      <div id="panel-tab-settings">
+        <!-- Info Nama Server Terkunci & Rename Server -> Ticket -->
+        <div class="panel-box">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">NAMA SERVER AKTIF (TERKUNCI)</div>
+              <div id="panel-locked-server-name" style="font-size:1.1rem; font-weight:900; margin-top:2px;">
+                NEXUS-GTPS
+              </div>
+              <div style="font-size:0.82rem; color:#fca5a5; margin-top:4px;">
+                Ubah nama server tidak tersedia langsung di web. Biaya <strong>Rename Server: Rp60.000</strong>.
+              </div>
+            </div>
+            <a
+              href="https://discord.gg/qRNwUHStar"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-discord"
+            >
+              Rename Server (Rp60.000) — Ticket
+            </a>
+          </div>
+        </div>
+
+        <!-- Pengaturan Max BP (Max 250) -->
+        <div class="panel-box">
+          <label class="form-label" for="panel-max-bp">
+            Max Backpack Capacity / Max BP (Maksimal 250 Slots)
+          </label>
+          <input
+            type="number"
+            id="panel-max-bp"
+            class="form-control"
+            min="16"
+            max="250"
+            value="100"
+          />
+          <div class="preset-row">
+            <button type="button" class="preset-chip" onclick="setMaxBpPreset(36)">36 BP</button>
+            <button type="button" class="preset-chip" onclick="setMaxBpPreset(100)">100 BP</button>
+            <button type="button" class="preset-chip" onclick="setMaxBpPreset(150)">150 BP</button>
+            <button type="button" class="preset-chip" onclick="setMaxBpPreset(200)">200 BP</button>
+            <button type="button" class="preset-chip" onclick="setMaxBpPreset(250)">250 BP (Max)</button>
+          </div>
+        </div>
+
+        <!-- Lua Script Fitur GTPS -->
+        <div class="panel-box">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <label class="form-label" for="panel-lua-code" style="margin:0;">
+              Lua Script Fitur GTPS (Tulis / Paste Kode atau Upload File .lua)
+            </label>
+            <label class="btn btn-ghost" style="padding:6px 11px; font-size:0.8rem; cursor:pointer;">
+              Upload .LUA
+              <input type="file" accept=".lua,.txt" style="display:none;" onchange="handleLuaFileUpload(event)" />
+            </label>
+          </div>
+
+          <div class="form-group">
+            <input
+              type="text"
+              id="panel-lua-name"
+              class="form-control"
+              placeholder="Nama fitur / script (contoh: auto_event_drop.lua)"
+            />
+          </div>
+
+          <div class="form-group">
+            <textarea
+              id="panel-lua-code"
+              class="form-control"
+              placeholder="-- Masukkan kode Lua fitur GTPS di sini...&#10;function onPlayerLogin(player)&#10;  player:sendMessage('Selamat datang di server!')&#10;end"
+            ></textarea>
+          </div>
+
+          <button type="button" class="btn btn-red" onclick="addLuaScript()">
+            Simpan &amp; Pasang Lua Script
+          </button>
+
+          <div id="lua-scripts-container" style="margin-top:12px;"></div>
+        </div>
+
+        <button type="button" class="btn btn-green btn-block" onclick="saveServerSettings()">
+          Simpan Pengaturan Server (Max BP &amp; Lua)
+        </button>
+      </div>
+
+      <!-- Tab Console & Status -->
+      <div id="panel-tab-console" style="display:none;">
+        <div class="panel-box">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-weight:800;">Status Server: <span id="panel-server-state" style="color:#86efac;">ONLINE (24/7)</span></div>
+              <div style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;">
+                Region: Singapore • Max BP Aktif: <strong id="panel-bp-display">100</strong> / 250
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-green" style="padding:7px 12px;" onclick="setServerPower('ONLINE (24/7)')">
+                Start
+              </button>
+              <button type="button" class="btn btn-amber" style="padding:7px 12px;" onclick="setServerPower('RESTARTING...')">
+                Restart
+              </button>
+              <button type="button" class="btn btn-red" style="padding:7px 12px;" onclick="setServerPower('OFFLINE')">
+                Stop
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div style="font-weight:700; font-size:0.9rem; margin-bottom:8px;">Log Panel Server</div>
+          <div id="panel-console-log" style="background:#080a0f; border:1px solid var(--border); border-radius:10px; padding:10px; font-family:monospace; font-size:0.82rem; color:#93c5fd; max-height:190px; overflow-y:auto;">
+            [SYSTEM] MY PANEL siap digunakan.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DISCORD_INVITE_URL = "https://discord.gg/qRNwUHStar";
+    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1579256672138825819/sarvjYNm0MtsrCSoDA5q44c8MckuyZK98ThnAdOSMeds4UGqeX7pZ9iC-YGexbNsB1KH";
+    const OWNER_PASSWORD = "NexusOwn.web";
+
+    const memoryStore = {};
+
+    const safeStorage = {
+      getItem(key) {
+        try {
+          if (window.localStorage) {
+            return window.localStorage.getItem(key);
+          }
+        } catch (err) {}
+        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+      },
+      setItem(key, val) {
+        const str = String(val);
+        memoryStore[key] = str;
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, str);
+          }
+        } catch (err) {}
+      },
+      removeItem(key) {
+        delete memoryStore[key];
+        try {
+          if (window.localStorage) {
+            window.localStorage.removeItem(key);
+          }
+        } catch (err) {}
+      }
+    };
+
+    function readJson(key, fallback) {
+      const raw = safeStorage.getItem(key);
+      if (!raw) return fallback;
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeJson(key, value) {
+      safeStorage.setItem(key, JSON.stringify(value));
+    }
+
+    const DEFAULT_USERS = [
+      { username: "buyer1", password: "123", discord: "buyer1#0001" }
+    ];
+
+    function getUsers() {
+      const saved = readJson("nexus_users_v1", null);
+      if (!Array.isArray(saved) || saved.length === 0) {
+        writeJson("nexus_users_v1", DEFAULT_USERS);
+        return DEFAULT_USERS.slice();
+      }
+      return saved;
+    }
+
+    function getCurrentUser() {
+      return readJson("nexus_current_user_v1", null);
+    }
+
+    function setCurrentUser(userObj) {
+      if (userObj) {
+        writeJson("nexus_current_user_v1", userObj);
+      } else {
+        safeStorage.removeItem("nexus_current_user_v1");
+      }
+    }
+
+    function getOrders() {
+      const orders = readJson("nexus_orders_v1", null);
+      if (!Array.isArray(orders)) {
+        const seed = [
+          {
+            id: "INV-1001",
+            buyer: "buyer1",
+            discord: "buyer1#0001",
+            item: "PAKET BASIC",
+            price: 150000,
+            method: "QRIS Only",
+            status: "Belum Dikonfirmasi",
+            createdAt: "Hari ini"
+          }
+        ];
+        writeJson("nexus_orders_v1", seed);
+        return seed;
+      }
+      return orders;
+    }
+
+    function saveOrders(list) {
+      writeJson("nexus_orders_v1", list);
+    }
+
+    function getPanelConfig(username) {
+      const all = readJson("nexus_panel_cfg_v1", {});
+      return all[username] || {
+        serverName: "NEXUS-GTPS",
+        maxBp: 100,
+        serverStatus: "ONLINE (24/7)",
+        luaScripts: [
+          {
+            id: "lua-1",
+            name: "welcome_broadcast.lua",
+            active: true,
+            code: "-- Contoh Lua Script GTPS\nfunction onPlayerJoin(p)\n  p:sendMessage('Welcome to NEXUS GTPS!')\nend"
+          }
+        ],
+        logs: ["[SYSTEM] Panel GTPS siap digunakan."]
+      };
+    }
+
+    function savePanelConfig(username, cfg) {
+      const all = readJson("nexus_panel_cfg_v1", {});
+      all[username] = cfg;
+      writeJson("nexus_panel_cfg_v1", all);
+    }
+
+    function showAlert(elId, message, type) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = message;
+      el.className = "alert-box show alert-" + (type || "error");
+    }
+
+    function hideAlert(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.className = "alert-box";
+      el.textContent = "";
+    }
+
+    function switchAuthTab(tabName) {
+      hideAlert("auth-alert");
+      const loginTab = document.getElementById("tab-login-btn");
+      const regTab = document.getElementById("tab-register-btn");
+      const loginWrap = document.getElementById("form-login-wrap");
+      const regWrap = document.getElementById("form-register-wrap");
+
+      if (tabName === "register") {
+        loginTab.classList.remove("active");
+        regTab.classList.add("active");
+        loginWrap.style.display = "none";
+        regWrap.style.display = "block";
+      } else {
+        regTab.classList.remove("active");
+        loginTab.classList.add("active");
+        regWrap.style.display = "none";
+        loginWrap.style.display = "block";
+      }
+    }
+
+    function enterMainApp(userObj) {
+      setCurrentUser(userObj);
+      hideAlert("auth-alert");
+      const gate = document.getElementById("auth-gate");
+      const app = document.getElementById("main-app");
+      if (gate) gate.classList.add("hidden-gate");
+      if (app) app.classList.add("active-app");
+      document.getElementById("nav-user-label").textContent = userObj.username;
+      refreshBuyerPanelAccess();
+      window.scrollTo(0, 0);
+    }
+
+    function handleLogin() {
+      const uInput = document.getElementById("login-username");
+      const pInput = document.getElementById("login-password");
+      const username = (uInput ? uInput.value : "").trim();
+      const password = (pInput ? pInput.value : "").trim();
+
+      if (!username || !password) {
+        showAlert("auth-alert", "Isi username dan password terlebih dahulu.", "error");
+        return;
+      }
+
+      const users = getUsers();
+      const matched = users.find(
+        (u) => u.username.toLowerCase() === username.toLowerCase() && u.password === password
+      );
+
+      if (matched) {
+        enterMainApp({
+          username: matched.username,
+          discord: matched.discord || (matched.username + "#0000")
+        });
+        return;
+      }
+
+      // Izinkan login langsung untuk akun baru yang diketik agar buyer tidak terkunci
+      const newUser = {
+        username: username,
+        password: password,
+        discord: username + "#0000"
+      };
+      users.push(newUser);
+      writeJson("nexus_users_v1", users);
+      enterMainApp({ username: newUser.username, discord: newUser.discord });
+    }
+
+    function handleRegister() {
+      const uInput = document.getElementById("reg-username");
+      const dInput = document.getElementById("reg-discord");
+      const pInput = document.getElementById("reg-password");
+
+      const username = (uInput ? uInput.value : "").trim();
+      const discord = (dInput ? dInput.value : "").trim() || (username + "#0000");
+      const password = (pInput ? pInput.value : "").trim();
+
+      if (!username || !password) {
+        showAlert("auth-alert", "Username dan password wajib diisi.", "error");
+        return;
+      }
+      if (password.length < 3) {
+        showAlert("auth-alert", "Password minimal 3 karakter.", "error");
+        return;
+      }
+
+      const users = getUsers();
+      const filtered = users.filter((u) => u.username.toLowerCase() !== username.toLowerCase());
+      filtered.push({ username, password, discord });
+      writeJson("nexus_users_v1", filtered);
+
+      enterMainApp({ username, discord });
+    }
+
+    function loginDemoBuyer() {
+      enterMainApp({ username: "buyer1", discord: "buyer1#0001" });
+    }
+
+    function logoutBuyer() {
+      setCurrentUser(null);
+      closeMyPanel();
+      closeOwnerModal();
+      const gate = document.getElementById("auth-gate");
+      const app = document.getElementById("main-app");
+      if (app) app.classList.remove("active-app");
+      if (gate) gate.classList.remove("hidden-gate");
+      window.scrollTo(0, 0);
+    }
+
+    function refreshBuyerPanelAccess() {
+      const user = getCurrentUser();
+      const statusChip = document.getElementById("buyer-order-status");
+      const navPanelBtn = document.getElementById("btn-my-panel");
+      const heroPanelBtn = document.getElementById("hero-my-panel-btn");
+      const pendingBanner = document.getElementById("buyer-pending-banner");
+
+      if (!user) return;
+
+      const orders = getOrders().filter((o) => o.buyer.toLowerCase() === user.username.toLowerCase());
+      const hasConfirmed = orders.some((o) => o.status === "Terkonfirmasi");
+      const hasAnyOrder = orders.length > 0;
+
+      if (hasConfirmed) {
+        statusChip.style.display = "inline-flex";
+        statusChip.className = "status-chip confirmed";
+        statusChip.textContent = "Status: Terkonfirmasi";
+        navPanelBtn.style.display = "inline-flex";
+        heroPanelBtn.style.display = "inline-flex";
+        pendingBanner.className = "alert-box";
+      } else if (hasAnyOrder) {
+        statusChip.style.display = "inline-flex";
+        statusChip.className = "status-chip pending";
+        statusChip.textContent = "Status: Belum Dikonfirmasi";
+        navPanelBtn.style.display = "none";
+        heroPanelBtn.style.display = "none";
+        pendingBanner.className = "alert-box alert-warn show";
+      } else {
+        statusChip.style.display = "none";
+        navPanelBtn.style.display = "none";
+        heroPanelBtn.style.display = "none";
+        pendingBanner.className = "alert-box";
+      }
+    }
+
+    function formatRp(num) {
+      return "Rp" + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function triggerOrderAlert(itemName, price) {
+      const detail = document.getElementById("coming-soon-detail");
+      if (detail) {
+        detail.textContent =
+          "Pesanan '" + itemName + "' (" + formatRp(price) + ") — COMING SOON!! Silakan join Discord untuk informasi lebih lanjut.";
+      }
+      const overlay = document.getElementById("coming-soon-overlay");
+      if (overlay) {
+        overlay.classList.add("active");
+      }
+    }
+
+    function closeComingSoon() {
+      const overlay = document.getElementById("coming-soon-overlay");
+      if (overlay) {
+        overlay.classList.remove("active");
+      }
+    }
+
+    function openQrisZoom() {
+      const m = document.getElementById("qris-zoom-modal");
+      if (m) m.classList.add("active");
+    }
+
+    function closeQrisZoom() {
+      const m = document.getElementById("qris-zoom-modal");
+      if (m) m.classList.remove("active");
+    }
+
+    /* Owner Modal */
+    function openOwnerLoginModal() {
+      hideAlert("owner-alert");
+      const m = document.getElementById("owner-modal");
+      if (m) m.classList.add("active");
+      const unlocked = safeStorage.getItem("nexus_owner_unlocked") === "1";
+      document.getElementById("owner-login-section").style.display = unlocked ? "none" : "block";
+      document.getElementById("owner-dashboard-section").style.display = unlocked ? "block" : "none";
+      if (unlocked) {
+        renderOwnerOrders();
+      }
+    }
+
+    function closeOwnerModal() {
+      const m = document.getElementById("owner-modal");
+      if (m) m.classList.remove("active");
+    }
+
+    function verifyOwnerPassword() {
+      const pw = (document.getElementById("owner-pw-input").value || "").trim();
+      if (pw === OWNER_PASSWORD) {
+        safeStorage.setItem("nexus_owner_unlocked", "1");
+        document.getElementById("owner-pw-input").value = "";
+        hideAlert("owner-alert");
+        document.getElementById("owner-login-section").style.display = "none";
+        document.getElementById("owner-dashboard-section").style.display = "block";
+        renderOwnerOrders();
+      } else {
+        showAlert("owner-alert", "Password Owner salah.", "error");
+      }
+    }
+
+    function lockOwnerSession() {
+      safeStorage.removeItem("nexus_owner_unlocked");
+      document.getElementById("owner-dashboard-section").style.display = "none";
+      document.getElementById("owner-login-section").style.display = "block";
+    }
+
+    function renderOwnerOrders() {
+      const listEl = document.getElementById("owner-orders-list");
+      const orders = getOrders();
+      if (!orders.length) {
+        listEl.innerHTML = '<div class="panel-box">Belum ada data order.</div>';
+        return;
+      }
+
+      listEl.innerHTML = orders.map((ord) => {
+        const isConfirmed = ord.status === "Terkonfirmasi";
+        return `
+          <div class="order-item-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>${escapeHtml(ord.id)}</strong> — ${escapeHtml(ord.item)} (${formatRp(ord.price)})
+                <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">
+                  Buyer: <strong>${escapeHtml(ord.buyer)}</strong> • Discord: ${escapeHtml(ord.discord || "-")} • Metode: ${escapeHtml(ord.method || "QRIS Only")}
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="status-chip ${isConfirmed ? "confirmed" : "pending"}">${escapeHtml(ord.status)}</span>
+                ${
+                  !isConfirmed
+                    ? `<button type="button" class="btn btn-green" style="padding:6px 12px; font-size:0.8rem;" onclick="confirmOrderByOwner('${escapeAttr(ord.id)}')">Konfirmasi Order</button>`
+                    : ""
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function confirmOrderByOwner(orderId) {
+      const orders = getOrders();
+      const updated = orders.map((o) => o.id === orderId ? Object.assign({}, o, { status: "Terkonfirmasi" }) : o);
+      saveOrders(updated);
+      renderOwnerOrders();
+      refreshBuyerPanelAccess();
+      showAlert("owner-alert", "Order " + orderId + " berhasil dikonfirmasi. Tombol MY PANEL buyer kini aktif.", "success");
+    }
+
+    /* MY PANEL */
+    function openMyPanel() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const orders = getOrders().filter((o) => o.buyer.toLowerCase() === user.username.toLowerCase());
+      const hasConfirmed = orders.some((o) => o.status === "Terkonfirmasi");
+      if (!hasConfirmed) {
+        alert("Order Anda masih Belum Dikonfirmasi oleh Owner.");
+        return;
+      }
+
+      hideAlert("panel-alert");
+      const cfg = getPanelConfig(user.username);
+      document.getElementById("panel-locked-server-name").textContent = cfg.serverName || "NEXUS-GTPS";
+      document.getElementById("panel-max-bp").value = clampBp(cfg.maxBp);
+      document.getElementById("panel-bp-display").textContent = clampBp(cfg.maxBp);
+      document.getElementById("panel-server-state").textContent = cfg.serverStatus || "ONLINE (24/7)";
+      renderLuaScripts(cfg.luaScripts || []);
+      renderConsoleLogs(cfg.logs || []);
+
+      switchPanelTab("settings");
+      document.getElementById("my-panel-modal").classList.add("active");
+    }
+
+    function closeMyPanel() {
+      const m = document.getElementById("my-panel-modal");
+      if (m) m.classList.remove("active");
+    }
+
+    function switchPanelTab(tab) {
+      const sBtn = document.getElementById("ptab-settings");
+      const cBtn = document.getElementById("ptab-console");
+      const sBox = document.getElementById("panel-tab-settings");
+      const cBox = document.getElementById("panel-tab-console");
+
+      if (tab === "console") {
+        sBtn.classList.remove("active");
+        cBtn.classList.add("active");
+        sBox.style.display = "none";
+        cBox.style.display = "block";
+      } else {
+        cBtn.classList.remove("active");
+        sBtn.classList.add("active");
+        cBox.style.display = "none";
+        sBox.style.display = "block";
+      }
+    }
+
+    function clampBp(val) {
+      const n = parseInt(val, 10);
+      if (isNaN(n)) return 100;
+      if (n < 16) return 16;
+      if (n > 250) return 250;
+      return n;
+    }
+
+    function setMaxBpPreset(slots) {
+      const bp = clampBp(slots);
+      document.getElementById("panel-max-bp").value = bp;
+      document.getElementById("panel-bp-display").textContent = bp;
+    }
+
+    function handleLuaFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        document.getElementById("panel-lua-name").value = file.name;
+        document.getElementById("panel-lua-code").value = String(e.target.result || "");
+        showAlert("panel-alert", "File Lua '" + file.name + "' berhasil dimuat ke editor.", "success");
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function addLuaScript() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const nameInput = document.getElementById("panel-lua-name");
+      const codeInput = document.getElementById("panel-lua-code");
+
+      let scriptName = (nameInput.value || "").trim();
+      const scriptCode = (codeInput.value || "").trim();
+
+      if (!scriptCode) {
+        showAlert("panel-alert", "Masukkan kode Lua script terlebih dahulu.", "error");
+        return;
+      }
+
+      if (!scriptName) {
+        scriptName = "feature_" + Date.now() + ".lua";
+      } else if (!scriptName.toLowerCase().endsWith(".lua")) {
+        scriptName += ".lua";
+      }
+
+      const cfg = getPanelConfig(user.username);
+      cfg.luaScripts = Array.isArray(cfg.luaScripts) ? cfg.luaScripts : [];
+      cfg.luaScripts.push({
+        id: "lua-" + Date.now(),
+        name: scriptName,
+        active: true,
+        code: scriptCode
+      });
+      cfg.logs = cfg.logs || [];
+      cfg.logs.push("[LUA] Script '" + scriptName + "' ditambahkan.");
+      savePanelConfig(user.username, cfg);
+
+      nameInput.value = "";
+      codeInput.value = "";
+      renderLuaScripts(cfg.luaScripts);
+      renderConsoleLogs(cfg.logs);
+      showAlert("panel-alert", "Lua script '" + scriptName + "' berhasil dipasang.", "success");
+    }
+
+    function toggleLuaScript(id) {
+      const user = getCurrentUser();
+      if (!user) return;
+      const cfg = getPanelConfig(user.username);
+      cfg.luaScripts = (cfg.luaScripts || []).map((s) =>
+        s.id === id ? Object.assign({}, s, { active: !s.active }) : s
+      );
+      savePanelConfig(user.username, cfg);
+      renderLuaScripts(cfg.luaScripts);
+    }
+
+    function deleteLuaScript(id) {
+      const user = getCurrentUser();
+      if (!user) return;
+      const cfg = getPanelConfig(user.username);
+      cfg.luaScripts = (cfg.luaScripts || []).filter((s) => s.id !== id);
+      savePanelConfig(user.username, cfg);
+      renderLuaScripts(cfg.luaScripts);
+    }
+
+    function renderLuaScripts(list) {
+      const box = document.getElementById("lua-scripts-container");
+      if (!list || !list.length) {
+        box.innerHTML = '<div style="font-size:0.83rem; color:var(--text-muted);">Belum ada Lua script terpasang.</div>';
+        return;
+      }
+      box.innerHTML = list.map((s) => `
+        <div class="lua-list-item">
+          <div>
+            <strong>${escapeHtml(s.name)}</strong>
+            <span style="font-size:0.75rem; margin-left:6px; color:${s.active ? "#86efac" : "#fca5a5"};">
+              [${s.active ? "AKTIF" : "NONAKTIF"}]
+            </span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleLuaScript('${escapeAttr(s.id)}')">
+              ${s.active ? "Nonaktifkan" : "Aktifkan"}
+            </button>
+            <button type="button" class="btn btn-red" style="padding:5px 10px; font-size:0.78rem;" onclick="deleteLuaScript('${escapeAttr(s.id)}')">
+              Hapus
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function saveServerSettings() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const rawBp = parseInt(document.getElementById("panel-max-bp").value, 10);
+      const validBp = clampBp(rawBp);
+      document.getElementById("panel-max-bp").value = validBp;
+      document.getElementById("panel-bp-display").textContent = validBp;
+
+      const cfg = getPanelConfig(user.username);
+      cfg.maxBp = validBp;
+      cfg.logs = cfg.logs || [];
+      cfg.logs.push("[CONFIG] Max BP disimpan ke " + validBp + " slots (batas maks 250).");
+      savePanelConfig(user.username, cfg);
+      renderConsoleLogs(cfg.logs);
+
+      if (rawBp > 250) {
+        showAlert("panel-alert", "Max BP disesuaikan ke batas maksimum 250 slots.", "warn");
+      } else {
+        showAlert("panel-alert", "Pengaturan server disimpan! Max BP aktif: " + validBp + " slots.", "success");
+      }
+    }
+
+    function setServerPower(state) {
+      const user = getCurrentUser();
+      if (!user) return;
+      const cfg = getPanelConfig(user.username);
+      cfg.serverStatus = state;
+      cfg.logs = cfg.logs || [];
+      cfg.logs.push("[POWER] Status server diubah menjadi: " + state);
+      savePanelConfig(user.username, cfg);
+      document.getElementById("panel-server-state").textContent = state;
+      renderConsoleLogs(cfg.logs);
+    }
+
+    function renderConsoleLogs(logs) {
+      const el = document.getElementById("panel-console-log");
+      if (!el) return;
+      el.innerHTML = (logs || []).map((line) => `<div>${escapeHtml(line)}</div>`).join("");
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/'/g, "\\'");
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+      const current = getCurrentUser();
+      if (current && current.username) {
+        enterMainApp(current);
+      }
+    });
+  </script>
+</body>
+</html>
 
